@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Current design · House tour</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 4vw 50px;max-width:1450px;background:#f8f6ee;color:#173c35;font:16px/1.45 system-ui}a{color:inherit;text-decoration:none}
+button,select{cursor:pointer;font:inherit;color:inherit;background:transparent;border:1px solid #aebfb4;padding:8px 14px;border-radius:22px}
+header,.toolbar,.foot,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #cad1c8;padding-bottom:15px;margin-bottom:24px}
+header a{font:24px Georgia}header button{background:#173c35;color:white}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:4vw}nav{display:grid;align-content:start;gap:2px}
+small,h2{color:#934c2b;text-transform:uppercase;letter-spacing:1.55px;font:bold 12px system-ui}
+h2{margin:18px 12px 6px}h2:first-child{margin-top:0}
+nav a{font-size:15px;padding:7px 12px;border-radius:7px}nav a:hover,button:hover{background:#e5e9dd;color:#173c35}nav a[aria-current]{background:#173c35;color:white}
+h1{font:normal clamp(30px,3.8vw,52px)/1.1 Georgia;letter-spacing:-.04em;margin:4px 0 16px}
+figure{margin:0;display:grid;justify-items:center;background:#eae8de;border-radius:12px;overflow:hidden}
+#photo{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;cursor:zoom-in}
+.toolbar{margin-top:14px}#strip{display:flex;gap:8px}#strip button{border:2px solid transparent;padding:2px;border-radius:8px}
+#strip button[aria-pressed=true]{border-color:#a45227}#strip img{width:80px;display:block;border-radius:4px}
+.foot{padding:16px 0;margin-top:12px;border-top:1px solid #c8d0c6;font-size:15px}.foot a:hover,header a:hover{text-decoration:underline}
+#count{font-size:14px}.arrows{display:flex;gap:6px}.arrows button{font-size:20px;padding:5px 13px}select{display:none}
+dialog{background:#172420;border:0;max-width:100vw;max-height:100dvh;width:100%;height:100%;padding:0}dialog::backdrop{background:#172420}
+dialog img{width:100%;height:100%;object-fit:contain}dialog button{position:absolute;top:15px;right:15px;background:#f8f6ee}
+:focus-visible{outline:3px solid #b65f35;outline-offset:3px}
+@media(max-width:780px){main{display:block}nav{display:none}select{display:block;width:100%;margin-bottom:20px;background:#fffdf6}header{margin-bottom:15px}header a{font-size:20px}button{font-size:14px}#strip img{width:clamp(44px,14vw,74px)}.foot{font-size:13px}.foot a:last-child{text-align:right}#photo{max-height:none}#count{white-space:nowrap}body{padding-top:12px}.arrows button{padding:4px 10px}}
+</style>
+<header><a href="../index.html">← House design review</a><button id="copy">Copy view link</button></header>
+<main><nav aria-label="Rooms"></nav><section><select aria-label="Choose a room"></select>
+<div class="top"><small id="floor"></small><span id="count"></span></div><h1></h1>
+<figure><img id="photo" tabindex="0" role="button" aria-label="Enlarge view"></figure>
+<div class="toolbar"><div id="strip"></div><div class="arrows"><button aria-label="Previous view" id="prev">←</button><button aria-label="Next view" id="next">→</button></div></div>
+<div class="foot"><a id="back"></a><a id="forward"></a></div>
+</section></main>
+<dialog><img alt=""><button>Close ×</button></dialog>
+<script>
+const rooms=[["Ground floor", "entrance", "Entrance & stairs", [3, 4, 33]], ["Ground floor", "living", "Living & dining", [0, 1, 2]], ["Ground floor", "kitchen", "Kitchen", [7, 37, 38, 8]], ["Ground floor", "tv", "TV room", [5, 34]], ["Ground floor", "bath", "Downstairs bathroom", [9, 10]], ["Ground floor", "laundry", "Laundry", [36, 13]], ["Ground floor", "mudroom", "Mudroom", [15, 16]], ["Ground floor", "hall", "Rear hallway", [11, 12]], ["Ground floor", "basement", "Basement entrance", [17, 18, 39]], ["Upstairs", "landing", "Stair landing & library", [19, 20]], ["Upstairs", "bedroom", "Main bedroom", [27, 28]], ["Upstairs", "dressing", "Dressing room", [29, 30]], ["Upstairs", "child", "Child’s room", [23, 24]], ["Upstairs", "office", "Office & simulator", [21, 22]], ["Upstairs", "bathroom", "Upstairs bathroom", [25, 26]], ["Outside", "exterior", "Courtyard & street", [31, 32]]]
+const $=q=>document.querySelector(q),photo=$('#photo'),select=$('select'),dialog=$('dialog')
+const path=i=>String(i).padStart(2,'0')+'.webp'
+let r=0,v=0,group
+for (const [level,id,title] of rooms){
+ if(group!==level){group=level;const h=document.createElement('h2');h.textContent=level;$('nav').append(h)}
+ const a=document.createElement('a');a.textContent=title;a.href='#'+id;$('nav').append(a)
+ select.add(new Option(level+' · '+title,id))
+}
+function show(){
+ const [slug,num]=location.hash.slice(1).split('/')
+ r=rooms.findIndex(x=>x[1]===slug);if(r<0)r=rooms.findIndex(x=>x[1]==='living')
+ const [level,id,title,views]=rooms[r]
+ v=Number.isInteger(+num)&&num>0&&num<=views.length?num-1:0
+ document.title=title+' · Current design';$('#floor').textContent='Current design  /  '+level;$('h1').textContent=title
+ $('#count').textContent='View '+(v+1)+' of '+views.length
+ select.value=id;document.querySelectorAll('nav a').forEach((a,i)=>i===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ photo.src=path(views[v]);photo.alt=title+' · '+$('#count').textContent
+ if(dialog.open)$('dialog img').src=photo.src
+ $('#strip').replaceChildren(...views.map((n,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',i===v);b.setAttribute('aria-label','View '+(i+1));b.onclick=()=>go(r,i);const img=new Image();img.src=path(n);img.alt='';b.append(img);return b}))
+ for(const [a,step] of [[$('#back'),-1],[$('#forward'),1]]){const room=rooms[(r+step+rooms.length)%rooms.length];a.href='#'+room[1];a.textContent=step<0?'← '+room[2]:room[2]+' →'}
+ $('#copy').textContent='Copy view link'
+}
+function go(i,j){location.hash=rooms[i][1]+'/'+(j+1)}
+function move(step){let i=r,j=v+step;if(j<0){i=(i+rooms.length-1)%rooms.length;j=rooms[i][3].length-1}else if(j>=rooms[i][3].length){i=(i+1)%rooms.length;j=0}go(i,j)}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);select.onchange=()=>location.hash=select.value
+window.onhashchange=show;window.onkeydown=e=>{if(e.target===select)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+photo.onclick=()=>{$('dialog img').src=photo.src;dialog.showModal()};photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')photo.click()};dialog.onclick=()=>dialog.close()
+$('#copy').onclick=async()=>{const url=location.href.split('#')[0]+'#'+rooms[r][1]+'/'+(v+1);try{await navigator.clipboard.writeText(url);$('#copy').textContent='Link copied'}catch{prompt('Copy this link',url)}}
+show()
+</script></html>
