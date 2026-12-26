@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Living room • Window seating</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ee;color:#173c35;margin:0 auto;padding:24px 3vw;max-width:1600px;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}small{color:#985027;letter-spacing:2px;font-weight:650}h1,h2{font:normal clamp(27px,3vw,48px) Georgia;margin:8px 0}h2{font-size:23px}a{color:inherit;text-underline-offset:4px}nav{justify-content:flex-start;padding:12px 0;border-top:1px solid #b5c3ba;margin-top:8px}button{cursor:pointer;background:transparent;color:inherit;font:inherit;border:1px solid #bcc8bd;border-radius:28px;padding:7px 14px}button[aria-pressed=true]{background:#173c35;color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{min-width:0}img{width:100%;display:block;object-fit:contain;max-height:65vh;border-radius:7px}footer{margin-top:16px}#modes{display:flex;gap:6px;flex-wrap:wrap}main.single{display:block}main.single img{max-height:72vh}p{margin:8px 0} @media(max-width:700px){main{grid-template-columns:1fr}button{font-size:14px;padding:5px 10px}h2{font-size:20px}}
+</style>
+<header><div><small>HOUSE &nbsp; / &nbsp; LIVING ROOM</small><h1>Window seating</h1></div><a href="../sofas-space/index.html">Test dining chair clearance ↗</a></header>
+<nav id="angles" aria-label="Viewpoint"></nav><main id="gallery"></main>
+<footer><div id="modes"></div><span>← → Change angle &nbsp; · &nbsp; Click an image for full size</span></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id),views=['Sofa','Dining wall','Overhead','Hall entrance','Kitchen','Dining chairs'],options=['05 · Straight sofa','06 · Short chaise'],names=['Straight','Chaise']
+let v=3,m=0
+function controls(id,labels,active,set){el(id).replaceChildren(...labels.map((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',active===i);b.onclick=()=>{set(i);draw();el(id).children[i].focus({preventScroll:true})};return b}))}
+function draw(){controls('angles',views,v,i=>v=i);controls('modes',['Side by side','05 only','06 only'],m,i=>m=i)
+el('gallery').className=m?'single':''
+el('gallery').innerHTML=names.map((name,i)=>{const src=name+'R'+v+'.png';return m&&m!==i+1?'':'<article><h2>'+options[i]+'</h2><a href="'+src+'"><img alt="'+options[i]+' · '+views[v]+'" src="'+src+'"></a></article>'}).join('')}
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){v=(v+(e.key==='ArrowRight'?1:5))%6;draw()}}
+draw()
+</script></html>
