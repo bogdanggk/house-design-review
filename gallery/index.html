@@ -11,7 +11,7 @@ nav a{font-size:15px;padding:7px 12px;border-radius:7px}nav a:hover,button:hover
 h1{font:normal clamp(30px,3.8vw,52px)/1.1 Georgia;letter-spacing:-.04em;margin:4px 0 16px}
 figure{margin:0;display:grid;justify-items:center;background:#eae8de;border-radius:12px;overflow:hidden}
 #photo{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;cursor:zoom-in}
-.toolbar{margin-top:14px}#strip{display:flex;gap:8px}#strip button{border:2px solid transparent;padding:2px;border-radius:8px}
+.toolbar{margin-top:14px}#strip{display:flex;flex-wrap:wrap;gap:8px}#strip button{border:2px solid transparent;padding:2px;border-radius:8px}
 #strip button[aria-pressed=true]{border-color:#a45227}#strip img{width:80px;display:block;border-radius:4px}
 .foot{padding:16px 0;margin-top:12px;border-top:1px solid #c8d0c6;font-size:15px}.foot a:hover,header a:hover{text-decoration:underline}
 #count{font-size:14px}.arrows{display:flex;gap:6px}.arrows button{font-size:20px;padding:5px 13px}select{display:none}
@@ -29,7 +29,7 @@ dialog img{width:100%;height:100%;object-fit:contain}dialog button{position:abso
 </section></main>
 <dialog><img alt=""><button>Close ×</button></dialog>
 <script>
-const rooms=[["Ground floor", "entrance", "Entrance & stairs", [3, 4, 33]], ["Ground floor", "living", "Living & dining", [0, 1, 2]], ["Ground floor", "kitchen", "Kitchen", [7, 37, 38, 8]], ["Ground floor", "tv", "TV room", [5, 34]], ["Ground floor", "bath", "Downstairs bathroom", [9, 10]], ["Ground floor", "laundry", "Laundry", [36, 13]], ["Ground floor", "mudroom", "Mudroom", [15, 16]], ["Ground floor", "hall", "Rear hallway", [11, 12]], ["Ground floor", "basement", "Basement entrance", [17, 18, 39]], ["Upstairs", "landing", "Stair landing & library", [19, 20]], ["Upstairs", "bedroom", "Main bedroom", [27, 28]], ["Upstairs", "dressing", "Dressing room", [29, 30]], ["Upstairs", "child", "Child’s room", [23, 24]], ["Upstairs", "office", "Office & simulator", [21, 22]], ["Upstairs", "bathroom", "Upstairs bathroom", [25, 26]], ["Outside", "exterior", "Courtyard & street", [31, 32]]]
+const rooms=[["Ground floor", "entrance", "Entrance & stairs", [3, 4, 33]], ["Ground floor", "living", "Living & dining", [0, 1, 2]], ["Ground floor", "kitchen", "Kitchen", [7, 37, 38, 8]], ["Ground floor", "tv", "TV room", [5, 34]], ["Ground floor", "bath", "Downstairs bathroom", [9, 10]], ["Ground floor", "laundry", "Laundry", [36, 13]], ["Ground floor", "mudroom", "Mudroom", [15, 16]], ["Ground floor", "hall", "Rear hallway", [11, 12]], ["Ground floor", "basement", "Basement entrance", [17, 18, 39]], ["Upstairs", "landing", "Stair landing & library", [19, 20]], ["Upstairs", "bedroom", "Main bedroom", [27, 28]], ["Upstairs", "dressing", "Dressing room", [29, 30]], ["Upstairs", "child", "Child’s room", [23, 24]], ["Upstairs", "office", "Office & simulator", [21, 22]], ["Upstairs", "bathroom", "Upstairs bathroom", [25, 26]], ["Outside", "exterior", "Courtyard & street", [31, 32, 41, 42, 43]]]
 const $=q=>document.querySelector(q),photo=$('#photo'),select=$('select'),dialog=$('dialog')
 const path=i=>String(i).padStart(2,'0')+'.webp'
 let r=0,v=0,group
